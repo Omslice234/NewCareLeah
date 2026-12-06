@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { RpcError, type RpcInvocationData } from 'livekit-client';
-import type { Room } from 'livekit-client';
+import { Room, RpcError, type RpcInvocationData } from 'livekit-client';
 import type { IntakeFormData } from '@/lib/form-fields';
 import { isValidFieldName } from '@/lib/form-fields';
 

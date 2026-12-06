@@ -11,10 +11,7 @@ import { ViewController } from '@/components/app/view-controller';
 import { Toaster } from '@/components/ui/sonner';
 import { useAgentErrors } from '@/hooks/useAgentErrors';
 import { useDebugMode } from '@/hooks/useDebug';
-import {
-  DEFAULT_LANGUAGE,
-  type LanguageCode,
-} from '@/lib/languages';
+import { DEFAULT_LANGUAGE, type LanguageCode } from '@/lib/languages';
 
 const IN_DEVELOPMENT = process.env.NODE_ENV !== 'production';
 
@@ -30,12 +27,10 @@ interface AppProps {
 }
 
 export function App({ appConfig }: AppProps) {
-  const [language, setLanguage] =
-    useState<LanguageCode>(DEFAULT_LANGUAGE);
+  const [language, setLanguage] = useState<LanguageCode>(DEFAULT_LANGUAGE);
 
   const tokenSource = useMemo(() => {
-    const customEndpoint =
-      process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT?.trim();
+    const customEndpoint = process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT?.trim();
 
     if (customEndpoint) {
       return TokenSource.endpoint(customEndpoint, {
@@ -50,9 +45,7 @@ export function App({ appConfig }: AppProps) {
 
   const sessionOptions = useMemo(
     () => ({
-      ...(appConfig.agentName
-        ? { agentName: appConfig.agentName }
-        : {}),
+      ...(appConfig.agentName ? { agentName: appConfig.agentName } : {}),
       agentMetadata: JSON.stringify({ language }),
     }),
     [appConfig.agentName, language]
@@ -64,7 +57,7 @@ export function App({ appConfig }: AppProps) {
     <AgentSessionProvider session={session}>
       <AppSetup />
 
-      <main className="flex min-h-dvh flex-col bg-background pt-[calc(var(--app-top-strip-height)+env(safe-area-inset-top))]">
+      <main className="bg-background flex min-h-dvh flex-col pt-[calc(var(--app-top-strip-height)+env(safe-area-inset-top))]">
         <div className="flex min-h-[calc(100dvh-var(--app-top-strip-height)-env(safe-area-inset-top))] flex-1 flex-col justify-center [&>section]:h-[calc(100dvh-var(--app-top-strip-height)-env(safe-area-inset-top))] [&>section]:flex-none">
           <ViewController
             appConfig={appConfig}

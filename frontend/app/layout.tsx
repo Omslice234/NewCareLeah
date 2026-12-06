@@ -53,11 +53,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        publicSans.variable,
-        commitMono.variable,
-        'font-sans antialiased'
-      )}
+      className={cn(publicSans.variable, commitMono.variable, 'font-sans antialiased')}
     >
       <head>
         {styles && <style>{styles}</style>}
@@ -68,7 +64,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
 
-      <body className="min-h-dvh overflow-x-hidden bg-background text-foreground">
+      <body className="bg-background text-foreground min-h-dvh overflow-x-hidden">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -78,8 +74,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           <header
             className="fixed inset-x-0 top-0 border-b border-violet-200/60 bg-white/90 backdrop-blur-xl dark:border-violet-300/10 dark:bg-[#111018]/90"
             style={{
-              height:
-                'calc(var(--app-top-strip-height) + env(safe-area-inset-top))',
+              height: 'calc(var(--app-top-strip-height) + env(safe-area-inset-top))',
               paddingTop: 'env(safe-area-inset-top)',
               zIndex: 'var(--app-z-header)',
             }}
@@ -103,7 +98,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
               </div>
 
               <div className="flex shrink-0 items-center gap-4">
-                <span className="hidden text-sm text-muted-foreground sm:block">
+                <span className="text-muted-foreground hidden text-sm sm:block">
                   Healthcare intake
                 </span>
 

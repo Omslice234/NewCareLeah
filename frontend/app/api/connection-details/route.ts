@@ -1,14 +1,7 @@
 import { NextResponse } from 'next/server';
-import {
-  AccessToken,
-  type AccessTokenOptions,
-  type VideoGrant,
-} from 'livekit-server-sdk';
+import { AccessToken, type AccessTokenOptions, type VideoGrant } from 'livekit-server-sdk';
 import { RoomConfiguration } from '@livekit/protocol';
-import {
-  DEFAULT_LANGUAGE,
-  isLanguageCode,
-} from '@/lib/languages';
+import { DEFAULT_LANGUAGE, isLanguageCode } from '@/lib/languages';
 
 type ConnectionDetails = {
   serverUrl: string;
@@ -37,15 +30,9 @@ class InvalidRequestError extends Error {}
 function getAgentMetadata(rawMetadata: unknown): string {
   let metadata: Record<string, unknown> = {};
 
-  if (
-    rawMetadata !== undefined &&
-    rawMetadata !== null &&
-    rawMetadata !== ''
-  ) {
+  if (rawMetadata !== undefined && rawMetadata !== null && rawMetadata !== '') {
     if (typeof rawMetadata !== 'string') {
-      throw new InvalidRequestError(
-        'Agent metadata must be a JSON string.'
-      );
+      throw new InvalidRequestError('Agent metadata must be a JSON string.');
     }
 
     let parsed: unknown;
@@ -53,19 +40,11 @@ function getAgentMetadata(rawMetadata: unknown): string {
     try {
       parsed = JSON.parse(rawMetadata);
     } catch {
-      throw new InvalidRequestError(
-        'Agent metadata contains invalid JSON.'
-      );
+      throw new InvalidRequestError('Agent metadata contains invalid JSON.');
     }
 
-    if (
-      typeof parsed !== 'object' ||
-      parsed === null ||
-      Array.isArray(parsed)
-    ) {
-      throw new InvalidRequestError(
-        'Agent metadata must contain a JSON object.'
-      );
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      throw new InvalidRequestError('Agent metadata must contain a JSON object.');
     }
 
     metadata = parsed as Record<string, unknown>;
@@ -74,9 +53,7 @@ function getAgentMetadata(rawMetadata: unknown): string {
   const language = metadata.language ?? DEFAULT_LANGUAGE;
 
   if (!isLanguageCode(language)) {
-    throw new InvalidRequestError(
-      'Language must be en, fr, or ar.'
-    );
+    throw new InvalidRequestError('Language must be en, fr, or ar.');
   }
 
   return JSON.stringify({
@@ -101,13 +78,11 @@ export async function POST(req: Request) {
 
     const body: ConnectionRequest | null = await req.json();
 
-    const requestedAgent =
-      body?.room_config?.agents?.[0];
+    const requestedAgent = body?.room_config?.agents?.[0];
 
     const agentName =
-      (typeof requestedAgent?.agent_name === 'string'
-        ? requestedAgent.agent_name.trim()
-        : '') || process.env.AGENT_NAME?.trim();
+      (typeof requestedAgent?.agent_name === 'string' ? requestedAgent.agent_name.trim() : '') ||
+      process.env.AGENT_NAME?.trim();
 
     if (!agentName) {
       throw new InvalidRequestError(
@@ -115,17 +90,13 @@ export async function POST(req: Request) {
       );
     }
 
-    const agentMetadata = getAgentMetadata(
-      requestedAgent?.metadata
-    );
+    const agentMetadata = getAgentMetadata(requestedAgent?.metadata);
 
     const participantName = 'user';
 
-    const participantIdentity =
-      `voice_assistant_user_${Math.floor(Math.random() * 10_000)}`;
+    const participantIdentity = `voice_assistant_user_${Math.floor(Math.random() * 10_000)}`;
 
-    const roomName =
-      `voice_assistant_room_${Math.floor(Math.random() * 10_000)}`;
+    const roomName = `voice_assistant_room_${Math.floor(Math.random() * 10_000)}`;
 
     const participantToken = await createParticipantToken(
       {
@@ -157,22 +128,16 @@ export async function POST(req: Request) {
     }
 
     if (error instanceof SyntaxError) {
-      return new NextResponse(
-        'Request body contains invalid JSON.',
-        {
-          status: 400,
-        }
-      );
+      return new NextResponse('Request body contains invalid JSON.', {
+        status: 400,
+      });
     }
 
     console.error('Error creating intake session:', error);
 
-    return new NextResponse(
-      'Unable to create the intake session.',
-      {
-        status: 500,
-      }
-    );
+    return new NextResponse('Unable to create the intake session.', {
+      status: 500,
+    });
   }
 }
 

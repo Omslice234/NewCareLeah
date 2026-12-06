@@ -65,12 +65,7 @@ export function AvatarPanel({ className }: AvatarPanelProps) {
   }
 
   return (
-    <div
-      className={cn(
-        'flex min-h-0 flex-col gap-5 p-4 sm:p-5',
-        className
-      )}
-    >
+    <div className={cn('flex min-h-0 flex-col gap-5 p-4 sm:p-5', className)}>
       <div className="relative mx-auto flex aspect-square w-full max-w-xl shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#17131f] shadow-inner">
         {trackRef ? (
           <VideoTrack
@@ -80,10 +75,7 @@ export function AvatarPanel({ className }: AvatarPanelProps) {
             className="size-full object-cover"
           />
         ) : (
-          <div
-            role="status"
-            className="flex flex-col items-center gap-4 px-6 text-center"
-          >
+          <div role="status" className="flex flex-col items-center gap-4 px-6 text-center">
             {isConnected && (
               <span
                 aria-hidden="true"
@@ -92,9 +84,7 @@ export function AvatarPanel({ className }: AvatarPanelProps) {
             )}
 
             <p className="text-sm text-violet-100/80">
-              {isConnected
-                ? 'Waiting for avatar video…'
-                : 'The conversation is disconnected.'}
+              {isConnected ? 'Waiting for avatar video…' : 'The conversation is disconnected.'}
             </p>
           </div>
         )}
@@ -102,27 +92,20 @@ export function AvatarPanel({ className }: AvatarPanelProps) {
 
       <div className="flex items-center justify-between gap-3 px-1">
         <div>
-          <p className="text-base font-semibold tracking-tight text-foreground">
-            Leah
-          </p>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            AI intake assistant
-          </p>
+          <p className="text-foreground text-base font-semibold tracking-tight">Leah</p>
+          <p className="text-muted-foreground mt-0.5 text-sm">AI intake assistant</p>
         </div>
 
         <div
           role="status"
-          className="flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-2 text-xs font-medium text-foreground"
+          className="border-border bg-muted/50 text-foreground flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium"
         >
-          <span
-            aria-hidden="true"
-            className={cn('size-2 shrink-0 rounded-full', statusStyle)}
-          />
+          <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', statusStyle)} />
           {statusText}
         </div>
       </div>
 
-      <div className="mt-auto border-t border-border pt-4">
+      <div className="border-border mt-auto border-t pt-4">
         <AgentControlBar
           variant="livekit"
           isConnected={isConnected}

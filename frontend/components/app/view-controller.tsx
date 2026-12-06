@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  type Variants,
-} from 'motion/react';
+import { AnimatePresence, type Variants, motion, useReducedMotion } from 'motion/react';
 import { useSessionContext } from '@livekit/components-react';
 import type { AppConfig } from '@/app-config';
 import { SessionView } from '@/components/app/session-view';
@@ -21,11 +16,7 @@ interface ViewControllerProps {
   onLanguageChange?: (language: LanguageCode) => void;
 }
 
-export function ViewController({
-  appConfig,
-  language,
-  onLanguageChange,
-}: ViewControllerProps) {
+export function ViewController({ appConfig, language, onLanguageChange }: ViewControllerProps) {
   const { isConnected, start } = useSessionContext();
   const reduceMotion = useReducedMotion();
 

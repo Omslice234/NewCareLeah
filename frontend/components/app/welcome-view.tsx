@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ComponentProps } from 'react';
+import { type ComponentProps, useState } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import {
@@ -34,12 +34,10 @@ const WELCOME_COPY = {
     highlight: 'une conversation.',
     description:
       'Découvrez Leah, votre assistante IA pour remplir votre formulaire. Communiquez vos informations naturellement, vérifiez vos réponses, puis envoyez votre formulaire.',
-    microphone:
-      'Autorisez l’accès au microphone lorsque cela vous est demandé.',
+    microphone: 'Autorisez l’accès au microphone lorsque cela vous est demandé.',
     avatarTitle: 'Voici Leah',
     avatarCaption: 'Votre assistante pour remplir votre formulaire',
-    avatarAlt:
-      'Leah, votre assistante IA pour remplir votre formulaire',
+    avatarAlt: 'Leah, votre assistante IA pour remplir votre formulaire',
   },
 
   ar: {
@@ -50,8 +48,7 @@ const WELCOME_COPY = {
     microphone: 'اسمح بالوصول إلى الميكروفون عند طلب الإذن.',
     avatarTitle: 'تعرّف على ليا',
     avatarCaption: 'مساعدتك لتعبئة نموذج الاستقبال عبر المحادثة',
-    avatarAlt:
-      'ليا، مساعدتك بالذكاء الاصطناعي لتعبئة نموذج الاستقبال',
+    avatarAlt: 'ليا، مساعدتك بالذكاء الاصطناعي لتعبئة نموذج الاستقبال',
   },
 } satisfies Record<
   LanguageCode,
@@ -75,8 +72,7 @@ export const WelcomeView = ({
   className,
   ...props
 }: ComponentProps<'div'> & WelcomeViewProps) => {
-  const [localLanguage, setLocalLanguage] =
-    useState<LanguageCode>(DEFAULT_LANGUAGE);
+  const [localLanguage, setLocalLanguage] = useState<LanguageCode>(DEFAULT_LANGUAGE);
 
   const selectedLanguage = language ?? localLanguage;
   const languageConfig = LANGUAGE_CONFIG[selectedLanguage];
@@ -99,12 +95,7 @@ export const WelcomeView = ({
       ref={ref}
       lang={selectedLanguage}
       dir={languageConfig.direction}
-      className={[
-        'relative isolate w-full overflow-hidden',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={['relative isolate w-full overflow-hidden', className].filter(Boolean).join(' ')}
     >
       <div
         aria-hidden="true"
@@ -118,28 +109,24 @@ export const WelcomeView = ({
         <div className="max-w-xl">
           <h1
             id="welcome-heading"
-            className="text-4xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="text-foreground text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
           >
             {copy.heading}{' '}
-
-            <span className="text-violet-600 dark:text-violet-300">
-              {copy.highlight}
-            </span>
+            <span className="text-violet-600 dark:text-violet-300">{copy.highlight}</span>
           </h1>
 
-          <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+          <p className="text-muted-foreground mt-6 max-w-md text-base leading-7 sm:text-lg sm:leading-8">
             {copy.description}
           </p>
 
           <fieldset className="mt-8 min-w-0 border-0 p-0">
-            <legend className="mb-3 text-sm font-semibold text-foreground">
+            <legend className="text-foreground mb-3 text-sm font-semibold">
               {languageConfig.languageLabel}
             </legend>
 
             <div className="flex flex-wrap gap-2">
               {LANGUAGE_OPTIONS.map((option) => {
-                const isSelected =
-                  selectedLanguage === option.code;
+                const isSelected = selectedLanguage === option.code;
 
                 return (
                   <button
@@ -148,15 +135,13 @@ export const WelcomeView = ({
                     lang={option.code}
                     dir={option.direction}
                     aria-pressed={isSelected}
-                    onClick={() =>
-                      handleLanguageChange(option.code)
-                    }
+                    onClick={() => handleLanguageChange(option.code)}
                     className={[
                       'inline-flex min-h-11 items-center justify-center rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors duration-200',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                      'focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none',
                       isSelected
                         ? 'border-violet-600 bg-violet-600 text-white shadow-md shadow-violet-600/15'
-                        : 'border-violet-200/80 bg-white/70 text-foreground hover:border-violet-400 hover:bg-violet-50 dark:border-violet-300/20 dark:bg-white/5 dark:hover:border-violet-300/50 dark:hover:bg-violet-400/10',
+                        : 'text-foreground border-violet-200/80 bg-white/70 hover:border-violet-400 hover:bg-violet-50 dark:border-violet-300/20 dark:bg-white/5 dark:hover:border-violet-300/50 dark:hover:bg-violet-400/10',
                     ].join(' ')}
                   >
                     {option.nativeName}
@@ -168,7 +153,7 @@ export const WelcomeView = ({
             <p
               aria-live="polite"
               aria-atomic="true"
-              className="mt-3 text-sm leading-6 text-muted-foreground"
+              className="text-muted-foreground mt-3 text-sm leading-6"
             >
               {languageConfig.conversationHint}
             </p>
@@ -193,15 +178,13 @@ export const WelcomeView = ({
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={
-                  isArabic ? 'rotate-180' : undefined
-                }
+                className={isArabic ? 'rotate-180' : undefined}
               >
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Button>
 
-            <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-4 flex items-center gap-2 text-sm">
               <svg
                 aria-hidden="true"
                 width="16"
@@ -214,13 +197,7 @@ export const WelcomeView = ({
                 strokeLinejoin="round"
                 className="shrink-0"
               >
-                <rect
-                  x="9"
-                  y="2"
-                  width="6"
-                  height="12"
-                  rx="3"
-                />
+                <rect x="9" y="2" width="6" height="12" rx="3" />
 
                 <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
               </svg>
@@ -244,13 +221,11 @@ export const WelcomeView = ({
             </div>
 
             <div className="px-6 py-5">
-              <p className="text-lg font-semibold tracking-tight text-foreground">
+              <p className="text-foreground text-lg font-semibold tracking-tight">
                 {copy.avatarTitle}
               </p>
 
-              <p className="mt-1 text-sm text-muted-foreground">
-                {copy.avatarCaption}
-              </p>
+              <p className="text-muted-foreground mt-1 text-sm">{copy.avatarCaption}</p>
             </div>
           </div>
         </div>

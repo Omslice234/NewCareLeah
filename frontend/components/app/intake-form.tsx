@@ -23,17 +23,13 @@ const inputStyle =
 const textareaStyle =
   'min-h-28 resize-y rounded-xl border-input bg-background px-4 py-3 text-base leading-relaxed shadow-none transition-colors focus-visible:border-violet-500 focus-visible:ring-violet-500/20 md:text-sm';
 
-const cardStyle =
-  'gap-0 overflow-hidden rounded-2xl border-border bg-card py-0 shadow-none';
+const cardStyle = 'gap-0 overflow-hidden rounded-2xl border-border bg-card py-0 shadow-none';
 
-const headerStyle =
-  'border-b border-border bg-muted/40 px-5 py-4';
+const headerStyle = 'border-b border-border bg-muted/40 px-5 py-4';
 
-const titleStyle =
-  'text-base font-semibold tracking-tight';
+const titleStyle = 'text-base font-semibold tracking-tight';
 
-const contentStyle =
-  'space-y-5 px-5 py-5';
+const contentStyle = 'space-y-5 px-5 py-5';
 
 export function IntakeForm({
   formData,
@@ -81,11 +77,9 @@ export function IntakeForm({
           </svg>
         </div>
 
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Intake submitted
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Intake submitted</h2>
 
-        <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
+        <p className="text-muted-foreground mt-3 max-w-sm text-sm leading-6">
           Thank you for completing your intake form.
         </p>
       </motion.div>
@@ -93,29 +87,18 @@ export function IntakeForm({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={cn(
-        'space-y-6 p-5 pb-10 sm:p-7',
-        className
-      )}
-    >
+    <form onSubmit={handleSubmit} className={cn('space-y-6 p-5 pb-10 sm:p-7', className)}>
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Your intake details
-        </h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Your intake details</h2>
 
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Your answers appear here as you speak. You can also edit
-          the fields directly.
+        <p className="text-muted-foreground mt-2 text-sm leading-6">
+          Your answers appear here as you speak. You can also edit the fields directly.
         </p>
       </div>
 
       <Card className={cardStyle}>
         <CardHeader className={headerStyle}>
-          <CardTitle className={titleStyle}>
-            Personal information
-          </CardTitle>
+          <CardTitle className={titleStyle}>Personal information</CardTitle>
         </CardHeader>
 
         <CardContent className={contentStyle}>
@@ -171,9 +154,7 @@ export function IntakeForm({
 
       <Card className={cardStyle}>
         <CardHeader className={headerStyle}>
-          <CardTitle className={titleStyle}>
-            Emergency contact
-          </CardTitle>
+          <CardTitle className={titleStyle}>Emergency contact</CardTitle>
         </CardHeader>
 
         <CardContent className={contentStyle}>
@@ -182,24 +163,18 @@ export function IntakeForm({
             <Input
               id="emergencyName"
               value={formData.emergencyName}
-              onChange={(e) =>
-                updateField('emergencyName', e.target.value)
-              }
+              onChange={(e) => updateField('emergencyName', e.target.value)}
               placeholder="Enter their full name"
               className={inputStyle}
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="emergencyRelationship">
-              Relationship to you
-            </Label>
+            <Label htmlFor="emergencyRelationship">Relationship to you</Label>
             <Input
               id="emergencyRelationship"
               value={formData.emergencyRelationship}
-              onChange={(e) =>
-                updateField('emergencyRelationship', e.target.value)
-              }
+              onChange={(e) => updateField('emergencyRelationship', e.target.value)}
               placeholder="For example, spouse or parent"
               className={inputStyle}
             />
@@ -211,9 +186,7 @@ export function IntakeForm({
               id="emergencyPhone"
               inputMode="tel"
               value={formData.emergencyPhone}
-              onChange={(e) =>
-                updateField('emergencyPhone', e.target.value)
-              }
+              onChange={(e) => updateField('emergencyPhone', e.target.value)}
               placeholder="Enter their phone number"
               className={inputStyle}
             />
@@ -223,9 +196,7 @@ export function IntakeForm({
 
       <Card className={cardStyle}>
         <CardHeader className={headerStyle}>
-          <CardTitle className={titleStyle}>
-            Medications and allergies
-          </CardTitle>
+          <CardTitle className={titleStyle}>Medications and allergies</CardTitle>
         </CardHeader>
 
         <CardContent className={contentStyle}>
@@ -234,9 +205,7 @@ export function IntakeForm({
             <Textarea
               id="medications"
               value={formData.medications}
-              onChange={(e) =>
-                updateField('medications', e.target.value)
-              }
+              onChange={(e) => updateField('medications', e.target.value)}
               placeholder="List your current medications"
               rows={3}
               className={textareaStyle}
@@ -248,9 +217,7 @@ export function IntakeForm({
             <Textarea
               id="allergies"
               value={formData.allergies}
-              onChange={(e) =>
-                updateField('allergies', e.target.value)
-              }
+              onChange={(e) => updateField('allergies', e.target.value)}
               placeholder="List any reported allergies"
               rows={3}
               className={textareaStyle}
@@ -261,22 +228,16 @@ export function IntakeForm({
 
       <Card className={cardStyle}>
         <CardHeader className={headerStyle}>
-          <CardTitle className={titleStyle}>
-            Reason for your visit
-          </CardTitle>
+          <CardTitle className={titleStyle}>Reason for your visit</CardTitle>
         </CardHeader>
 
         <CardContent className={contentStyle}>
           <div className="space-y-2">
-            <Label htmlFor="reasonForVisit">
-              What would you like the healthcare team to know?
-            </Label>
+            <Label htmlFor="reasonForVisit">What would you like the healthcare team to know?</Label>
             <Textarea
               id="reasonForVisit"
               value={formData.reasonForVisit}
-              onChange={(e) =>
-                updateField('reasonForVisit', e.target.value)
-              }
+              onChange={(e) => updateField('reasonForVisit', e.target.value)}
               placeholder="Describe your main concern in your own words"
               rows={4}
               className={textareaStyle}
@@ -285,8 +246,8 @@ export function IntakeForm({
         </CardContent>
       </Card>
 
-      <div className="space-y-4 border-t border-border pt-6">
-        <p className="text-sm leading-6 text-muted-foreground">
+      <div className="border-border space-y-4 border-t pt-6">
+        <p className="text-muted-foreground text-sm leading-6">
           Review your details and make any corrections before submitting.
         </p>
 
